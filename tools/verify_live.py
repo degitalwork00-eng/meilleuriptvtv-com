@@ -74,12 +74,14 @@ check(st in (301, 308) and loc and loc.endswith("/panne-iptv/"), "slash final /p
 apex = CFG["domain"].rstrip("/")
 if BASE == apex:
     www = apex.replace("://", "://www.", 1)
-    for path in ("/", "/panne-iptv/", "/category/essai/", "/sitemap.xml", "/panne-iptv-2/"):
+    expected = {r["from"]: r["to"] for r in CFG["redirects"]}
+    for path in ["/", "/panne-iptv/", "/category/essai/", "/sitemap.xml", "/blog/page/2/"] + list(expected):
         req = urllib.request.Request(www + path, headers={"User-Agent": "verify-live"})
         try:
             r = OPENER.open(req, timeout=30); st, loc = r.status, r.headers.get("Location")
         except urllib.error.HTTPError as e:
             st, loc = e.code, e.headers.get("Location")
-        check(st == 301 and loc == apex + path, "www %s -> %s %s (attendu 301 %s)" % (path, st, loc, apex + path))
+        want = apex + expected.get(path, "/blog/" if path.startswith("/blog/page/") else path)
+        check(st == 301 and loc == want, "www %s -> %s %s (attendu une seule 301 vers %s)" % (path, st, loc, want))
 print("%s : %d OK, %d échec(s)" % (BASE, ok, bad))
 sys.exit(1 if bad else 0)

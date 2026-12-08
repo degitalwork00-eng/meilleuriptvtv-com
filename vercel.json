@@ -3,6 +3,314 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/installer-iptv-mag-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-mag/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-mag-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-mag/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-fire-tv-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-fire-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-fire-tv-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-fire-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-smart-tv-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-smart-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-smart-tv-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/installer-iptv-smart-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/panne-iptv-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/panne-iptv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/panne-iptv-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/panne-iptv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-marseille-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/iptv-marseille/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-marseille-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/iptv-marseille/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-paris-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/iptv-paris/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-paris-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/iptv-paris/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-propos-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/a-propos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-propos-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/a-propos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/:n",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/:n/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/sitemap.xml",
+      "statusCode": 301
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

@@ -390,14 +390,19 @@ def build():
 
     # vercel.json : URLs avec / final (comme WordPress), 301 www -> apex, 301 des doublons -2
     apex_host = DOMAIN.split("://", 1)[1]
-    # www -> apex : "/(.*)" couvre aussi "/" et les chemins avec slash final ("/:path*" ne les couvrait pas)
-    redirects = [{"source": "/(.*)", "has": [{"type": "host", "value": "www." + apex_host}],
-                  "destination": DOMAIN + "/$1", "statusCode": 301}]
+    # Redirections du site (doublons -2…). Chacune existe aussi en version www, placée avant la règle
+    # www générale, pour aller en UNE seule 301 vers l'URL finale (www/panne-iptv-2/ -> apex/panne-iptv/).
+    www_host = [{"type": "host", "value": "www." + apex_host}]
+    site_redirects = []
     for r in CFG["redirects"] + CFG.get("extra_redirects", []):
         src = r["from"].rstrip("/") or "/"
-        redirects.append({"source": src, "destination": r["to"], "statusCode": 301})
+        site_redirects.append((src, r["to"]))
         if src != "/" and not src.endswith(".xml"):
-            redirects.append({"source": src + "/", "destination": r["to"], "statusCode": 301})
+            site_redirects.append((src + "/", r["to"]))
+    redirects = [{"source": src, "has": www_host, "destination": DOMAIN + dst, "statusCode": 301} for src, dst in site_redirects]
+    # www -> apex : "/(.*)" couvre aussi "/" et les chemins avec slash final ("/:path*" ne les couvrait pas)
+    redirects.append({"source": "/(.*)", "has": www_host, "destination": DOMAIN + "/$1", "statusCode": 301})
+    redirects += [{"source": src, "destination": dst, "statusCode": 301} for src, dst in site_redirects]
     vercel = {"cleanUrls": True, "trailingSlash": True, "redirects": redirects,
               "headers": [
                   {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
