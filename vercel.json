@@ -3,14 +3,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.meilleuriptvtv.com"
         }
       ],
-      "destination": "https://meilleuriptvtv.com/:path*",
+      "destination": "https://meilleuriptvtv.com/$1",
       "statusCode": 301
     },
     {

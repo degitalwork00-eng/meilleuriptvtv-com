@@ -390,8 +390,9 @@ def build():
 
     # vercel.json : URLs avec / final (comme WordPress), 301 www -> apex, 301 des doublons -2
     apex_host = DOMAIN.split("://", 1)[1]
-    redirects = [{"source": "/:path*", "has": [{"type": "host", "value": "www." + apex_host}],
-                  "destination": DOMAIN + "/:path*", "statusCode": 301}]
+    # www -> apex : "/(.*)" couvre aussi "/" et les chemins avec slash final ("/:path*" ne les couvrait pas)
+    redirects = [{"source": "/(.*)", "has": [{"type": "host", "value": "www." + apex_host}],
+                  "destination": DOMAIN + "/$1", "statusCode": 301}]
     for r in CFG["redirects"] + CFG.get("extra_redirects", []):
         src = r["from"].rstrip("/") or "/"
         redirects.append({"source": src, "destination": r["to"], "statusCode": 301})

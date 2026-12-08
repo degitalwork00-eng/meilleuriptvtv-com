@@ -70,5 +70,16 @@ for f in ("/tools/build.py", "/site-config.json", "/content/pages.json", "/templ
     check(st == 404, "privé %s -> %s" % (f, st))
 st, loc, _ = get("/panne-iptv")
 check(st in (301, 308) and loc and loc.endswith("/panne-iptv/"), "slash final /panne-iptv -> %s %s" % (st, loc))
+# www -> apex (uniquement quand on vérifie le vrai domaine)
+apex = CFG["domain"].rstrip("/")
+if BASE == apex:
+    www = apex.replace("://", "://www.", 1)
+    for path in ("/", "/panne-iptv/", "/category/essai/", "/sitemap.xml", "/panne-iptv-2/"):
+        req = urllib.request.Request(www + path, headers={"User-Agent": "verify-live"})
+        try:
+            r = OPENER.open(req, timeout=30); st, loc = r.status, r.headers.get("Location")
+        except urllib.error.HTTPError as e:
+            st, loc = e.code, e.headers.get("Location")
+        check(st == 301 and loc == apex + path, "www %s -> %s %s (attendu 301 %s)" % (path, st, loc, apex + path))
 print("%s : %d OK, %d échec(s)" % (BASE, ok, bad))
 sys.exit(1 if bad else 0)
