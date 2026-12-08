@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Générateur statique de meilleuriptvtv.com (migration WordPress -> GitHub + Vercel).
 
-URL de test Vercel (live_url dans site-config.json) : https://meilleuriptv-com.vercel.app
+URL de test Vercel (live_url dans site-config.json) : https://meilleuriptvtv-com.vercel.app
 Domaine canonique (domain dans site-config.json)     : https://meilleuriptvtv.com
 
 Sources (jamais publiées, cf. .vercelignore) :

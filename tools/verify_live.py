@@ -61,8 +61,12 @@ for r in CFG["redirects"]:
 for f in ("/sitemap.xml", "/robots.txt", "/favicon.ico", "/favicon.svg"):
     st, _, _ = get(f)
     check(st == 200, "%s -> %s" % (f, st))
-for f in ("/tools/build.py", "/site-config.json", "/content/pages.json", "/templates/header.html", "/CLAUDE.md", "/README.md", "/keywords.csv"):
-    st, _, _ = get(f)
+for f in ("/tools/build.py", "/site-config.json", "/content/pages.json", "/templates/header.html", "/content/main/index.html", "/CLAUDE.md", "/README.md", "/keywords.csv"):
+    st, loc, _ = get(f)
+    hops = 0
+    while st in (301, 308) and loc and hops < 3:  # cleanUrls : /x.html -> /x/ (308), puis 404
+        st, loc, _ = get(urllib.parse.urlsplit(loc).path)
+        hops += 1
     check(st == 404, "privé %s -> %s" % (f, st))
 st, loc, _ = get("/panne-iptv")
 check(st in (301, 308) and loc and loc.endswith("/panne-iptv/"), "slash final /panne-iptv -> %s %s" % (st, loc))

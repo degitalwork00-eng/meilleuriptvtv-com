@@ -1,6 +1,6 @@
 # CLAUDE.md — meilleuriptvtv.com
 
-Site statique généré (migration WordPress). URL de test : https://meilleuriptv-com.vercel.app — domaine canonique : https://meilleuriptvtv.com
+Site statique généré (migration WordPress). URL de test : https://meilleuriptvtv-com.vercel.app — domaine canonique : https://meilleuriptvtv.com
 
 Invariants :
 - Éditer seulement `site-config.json`, `content/`, `templates/`, `tools/build.py` ; puis `python3 tools/build.py`. Jamais le HTML généré.
