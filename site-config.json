@@ -1,0 +1,174 @@
+{
+  "brand": "Meilleuriptv",
+  "site_name": "meilleuriptvtv.com",
+  "domain": "https://meilleuriptvtv.com",
+  "live_url": "https://meilleuriptv-com.vercel.app",
+  "language": "fr",
+  "og_locale": "fr_FR",
+  "country": "France",
+  "currency": "€",
+  "whatsapp": "212727866871",
+  "whatsapp_display": "+212 727 866 871",
+  "email": "contact@meilleuriptv.com",
+  "google_site_verification": "rs5XuOxtcB-GEVozvlmWnQqJnkEaiJc9ARW1DRkMcgo",
+  "price_from": "5",
+  "plans": [
+    {
+      "name": "Abonnement Essentiel",
+      "months": 1,
+      "duration": "1 mois",
+      "price": "12",
+      "per_month": "12,00 € / mois",
+      "badge": "",
+      "ribbon": "",
+      "button": "Commander"
+    },
+    {
+      "name": "Abonnement Populaire",
+      "months": 3,
+      "duration": "3 mois",
+      "price": "25",
+      "per_month": "≈ 8,33 € / mois",
+      "badge": "−31 %",
+      "ribbon": "",
+      "button": "Commander"
+    },
+    {
+      "name": "Abonnement Standard",
+      "months": 6,
+      "duration": "6 mois",
+      "price": "30",
+      "per_month": "5,00 € / mois",
+      "badge": "−58 %",
+      "ribbon": "",
+      "button": "Commander"
+    },
+    {
+      "name": "Abonnement Meilleur prix",
+      "months": 12,
+      "duration": "12 mois",
+      "price": "60",
+      "per_month": "5,00 € / mois",
+      "badge": "",
+      "ribbon": "Le plus choisi",
+      "button": "Commander 12 mois",
+      "hot": true
+    }
+  ],
+  "plan_features": [
+    {
+      "icon": "gem",
+      "text": "4K, Full HD et HD"
+    },
+    {
+      "icon": "tv",
+      "text": "32 000+ chaînes en direct"
+    },
+    {
+      "icon": "film",
+      "text": "220 000+ films et séries"
+    },
+    {
+      "icon": "check",
+      "text": "Replay (Catch-Up) et EPG"
+    },
+    {
+      "icon": "shield",
+      "text": "Anti-coupure et VPN inclus"
+    },
+    {
+      "icon": "headset",
+      "text": "Support 24/7"
+    }
+  ],
+  "messages": {
+    "order_link": "Bonjour Meilleuriptv 👋\nJe souhaite commander l’abonnement {duration} à {price} {currency}.\nMon appareil : (Smart TV, Fire Stick, box Android, iPhone…)\nApplication utilisée : (si vous en avez déjà une)\nMerci de m’envoyer le lien de paiement.",
+    "order_popup": "Bonjour Meilleuriptv 👋\nJe souhaite commander l’abonnement {duration} à {price} {currency}.\n\nMon appareil : {device}\nApplication utilisée : {app}\n\nMerci de m’envoyer le lien de paiement.",
+    "contact": "Bonjour Meilleuriptv 👋\nJe m’appelle {name}.\nSujet : {subject}\n\n{message}"
+  },
+  "order_devices": [
+    "Smart TV Samsung",
+    "Smart TV LG",
+    "Autre Smart TV",
+    "Fire TV Stick",
+    "Box Android",
+    "iPhone / iPad",
+    "Téléphone Android",
+    "Boîtier MAG",
+    "PC / Mac",
+    "Autre"
+  ],
+  "redirects": [
+    {
+      "from": "/installer-iptv-mag-2/",
+      "to": "/installer-iptv-mag/"
+    },
+    {
+      "from": "/installer-iptv-fire-tv-2/",
+      "to": "/installer-iptv-fire-tv/"
+    },
+    {
+      "from": "/installer-iptv-smart-tv-2/",
+      "to": "/installer-iptv-smart-tv/"
+    },
+    {
+      "from": "/panne-iptv-2/",
+      "to": "/panne-iptv/"
+    },
+    {
+      "from": "/iptv-marseille-2/",
+      "to": "/iptv-marseille/"
+    },
+    {
+      "from": "/iptv-paris-2/",
+      "to": "/iptv-paris/"
+    },
+    {
+      "from": "/a-propos-2/",
+      "to": "/a-propos/"
+    },
+    {
+      "from": "/accueil-2/",
+      "to": "/"
+    }
+  ],
+  "extra_redirects": [
+    {
+      "from": "/blog/page/:n",
+      "to": "/blog/"
+    },
+    {
+      "from": "/accueil",
+      "to": "/"
+    },
+    {
+      "from": "/category/uncategorized",
+      "to": "/blog/"
+    },
+    {
+      "from": "/feed",
+      "to": "/"
+    },
+    {
+      "from": "/sitemap_index.xml",
+      "to": "/sitemap.xml"
+    },
+    {
+      "from": "/post-sitemap.xml",
+      "to": "/sitemap.xml"
+    },
+    {
+      "from": "/page-sitemap.xml",
+      "to": "/sitemap.xml"
+    },
+    {
+      "from": "/category-sitemap.xml",
+      "to": "/sitemap.xml"
+    }
+  ],
+  "colors": {
+    "red_bg": "#d32a37",
+    "red_text": "#f25e6a",
+    "muted_text": "#8d929b"
+  }
+}

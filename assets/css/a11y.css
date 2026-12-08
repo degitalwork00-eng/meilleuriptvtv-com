@@ -1,0 +1,38 @@
+:root{--wp--preset--color--red:#d32a37;--red:#d32a37;--red-text:#f25e6a}
+.red,
+.logo-word,
+.logo-sub,
+.nav a:hover, .nav a.active,
+.kicker-red,
+.hero-badge b,
+.hero-badge .ico,
+.trio-card .ico,
+.trust-card .ico,
+.plan .p-price,
+.plan li svg,
+.dev-icons svg,
+.g-card .g-img svg,
+.seo-grid a,
+.faq-list summary::before,
+.f-chips a.dev-chip .ico,
+.meta span::before,
+.toc h4,
+.prose a,
+.toc-devices .ico,
+.post .g-img svg,
+.post .p-cat,
+.blog-hero-frame svg,
+.method svg,
+.method .pill,
+.why4 svg,
+.notfound .big,
+.od-kicker,
+.od-err,
+.site-header .nav .wp-block-navigation-item__content:hover, .site-header .nav .current-menu-item > .wp-block-navigation-item__content, .site-header .nav .wp-block-navigation-item__content.is-current,
+.f-chips .wp-block-meilleuriptv-icon.dev-chip .ico,
+.side-box .small a.red, .side-box a.red{color:var(--red-text)}
+.hero-badge b{color:var(--red)}
+.toc .wp-block-button__link,.toc-devices .wp-block-button__link{color:#fff}
+.f-bottom{color:#8d929b}
+.trust-card h2.h3-look{font-size:22px;margin-bottom:12px}
+.pros-cons h3.h4-look{font-size:15px;margin-bottom:10px}

@@ -1,0 +1,177 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.meilleuriptvtv.com"
+        }
+      ],
+      "destination": "https://meilleuriptvtv.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-mag-2",
+      "destination": "/installer-iptv-mag/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-mag-2/",
+      "destination": "/installer-iptv-mag/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-fire-tv-2",
+      "destination": "/installer-iptv-fire-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-fire-tv-2/",
+      "destination": "/installer-iptv-fire-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-smart-tv-2",
+      "destination": "/installer-iptv-smart-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/installer-iptv-smart-tv-2/",
+      "destination": "/installer-iptv-smart-tv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/panne-iptv-2",
+      "destination": "/panne-iptv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/panne-iptv-2/",
+      "destination": "/panne-iptv/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-marseille-2",
+      "destination": "/iptv-marseille/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-marseille-2/",
+      "destination": "/iptv-marseille/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-paris-2",
+      "destination": "/iptv-paris/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iptv-paris-2/",
+      "destination": "/iptv-paris/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-propos-2",
+      "destination": "/a-propos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-propos-2/",
+      "destination": "/a-propos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil-2",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil-2/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/:n",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/:n/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accueil/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/wp-content/uploads/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

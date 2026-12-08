@@ -1,0 +1,10 @@
+tools/
+content/
+templates/
+site-config.json
+keywords.csv
+CLAUDE.md
+README.md
+URLS-meilleuriptvtv.txt
+*.py
+.git/
