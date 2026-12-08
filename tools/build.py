@@ -99,7 +99,6 @@ def post_grid(cat_slug=None, heading_tag="h3"):
 def fill(s, page=None):
     s = s.replace("{{whatsapp}}", CFG["whatsapp"])
     s = s.replace("{{whatsapp_display}}", esc(CFG["whatsapp_display"]))
-    s = s.replace("{{email}}", esc(CFG["email"]))
     s = s.replace("{{price_from}}", esc(CFG["price_from"]))
     if "{{plans}}" in s:
         s = s.replace("{{plans}}", plans_html())
@@ -181,8 +180,7 @@ def abs_url(path):
 def jsonld(page, meta, h1):
     path = page["path"]
     graph = []
-    org = {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": CFG["brand"], "url": DOMAIN + "/",
-           "email": CFG["email"]}
+    org = {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": CFG["brand"], "url": DOMAIN + "/"}
     site = {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": CFG["site_name"],
             "inLanguage": CFG["language"], "publisher": {"@id": DOMAIN + "/#organization"}}
     if path == "/":

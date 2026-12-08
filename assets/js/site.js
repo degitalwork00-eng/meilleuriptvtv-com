@@ -123,6 +123,5 @@
       .split("{message}").join(form.message.value);
     var url = waLink(msg);
     if (url) window.open(url, "_blank", "noopener");
-    else window.location.href = "mailto:?body=" + encodeURIComponent(msg);
   });
 })();

@@ -55,6 +55,12 @@ for p in PAGES:
         h_src = re.search(r"<h1[^>]*>(.*?)</h1>", main, re.S)
         h_live = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
         check(h_src and h_live and text(h_src.group(1)) == text(h_live.group(1)), "%s H1" % p["path"])
+# aucune adresse e-mail (texte ou mailto:) : le seul contact est WhatsApp
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}|mailto:", re.I)
+for path in [p["path"] for p in PAGES] + ["/404-introuvable/", "/assets/js/site.js", "/sitemap.xml", "/robots.txt"]:
+    st, _, body = get(path)
+    found = sorted(set(EMAIL.findall(body)))
+    check(not found, "e-mail sur %s : %s" % (path, found))
 for r in CFG["redirects"]:
     st, loc, _ = get(r["from"])
     check(st == 301 and loc and urllib.parse.urlsplit(loc).path == r["to"], "301 %s -> %s (%s %s)" % (r["from"], r["to"], st, loc))

@@ -85,7 +85,7 @@ def localize(s):
         s = s.replace('href="%s"' % src, 'href="%s"' % dst)
     s = s.replace("wa.me/" + WA, "wa.me/{{whatsapp}}")
     s = s.replace(CFG["whatsapp_display"], "{{whatsapp_display}}")
-    s = s.replace("mailto:" + CFG["email"], "mailto:{{email}}").replace(">" + CFG["email"] + "<", ">{{email}}<")
+    # aucune adresse e-mail sur le site : le seul contact est WhatsApp
     # Interactivité WordPress (menu) remplacée par un petit JS maison
     s = re.sub(r"\s*data-wp-[a-z-]+(?:=(?:'[^']*'|\"[^\"]*\"))?", "", s)
     return s
