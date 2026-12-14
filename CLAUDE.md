@@ -8,6 +8,7 @@ Invariants :
 - Titres / meta : ceux de `content/pages.json`. SEO Phase 1 (14 déc. 2026, validée par le propriétaire) : nouveaux titres/meta (accueil, blog, contact, à propos, 3 villes, 5 guides, 4 pages légales, 7 catégories) et H1 français des 7 catégories. Les autres H1 restent ceux du live.
 - Schema accueil : FAQPage généré depuis la FAQ visible + Product/Offer depuis site-config.json → plans. Jamais d'AggregateRating ni d'avis sans vrais avis fournis.
 - SEO Phase 2 (14 déc. 2026) : les 7 pages /category/ sont en `noindex, follow` (build.py → NOINDEX_TYPES), en ligne (200), hors sitemap (26 URLs), jamais bloquées dans robots.txt ni redirigées. Pages villes : sections locales + FAQ `city-faq` → FAQPage JSON-LD (uniquement ces 3 Q/R).
+- Phase 3 (14 déc. 2026) : page /tarifs/ (content/main/tarifs.html, {{plans}} = mêmes cartes que l'accueil) avec FAQPage (5 Q/R visibles) + Product/Offer (url /tarifs/) + fil d'Ariane Accueil > Tarifs (pages.json → crumb). Menu « Offres » et footer « Offres »/« Tarifs » → /tarifs/ ; les boutons « Commander » restent sur /#offres.
 - `modified` dans pages.json = date réelle de la dernière modification de la page (lastmod du sitemap).
 - Ne jamais inventer avis, chiffres, prix ou mentions légales. Prix : 12 / 25 / 30 / 60 € (site-config.json → plans).
 - WhatsApp : 212727866871 ; messages pré-remplis « Bonjour Meilleuriptv… ». Seul moyen de contact : aucune adresse e-mail sur le site (ni texte ni mailto:).

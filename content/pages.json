@@ -687,6 +687,33 @@
   "key": "index"
  },
  {
+  "path": "/tarifs/",
+  "meta": {
+   "title": "Tarifs IPTV : abonnement dès 5 €/mois | Meilleuriptv",
+   "viewport": "width=device-width, initial-scale=1",
+   "description": "Tarifs IPTV Meilleuriptv : 1 mois 12 €, 3 mois 25 €, 6 mois 30 €, 12 mois 60 €. 32 000+ chaînes, 4K incluse, essai gratuit 24 h, sans engagement.",
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "og:locale": "fr_FR",
+   "og:type": "article",
+   "og:title": "Tarifs IPTV : abonnement dès 5 €/mois | Meilleuriptv",
+   "og:description": "Tarifs IPTV Meilleuriptv : 1 mois 12 €, 3 mois 25 €, 6 mois 30 €, 12 mois 60 €. 32 000+ chaînes, 4K incluse, essai gratuit 24 h, sans engagement.",
+   "og:url": "https://meilleuriptvtv.com/tarifs/",
+   "og:site_name": "meilleuriptvtv.com",
+   "og:updated_time": "2026-12-14T20:12:52+00:00",
+   "article:published_time": "2026-12-14T20:12:52+00:00",
+   "article:modified_time": "2026-12-14T20:12:52+00:00",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Tarifs IPTV : abonnement dès 5 €/mois | Meilleuriptv",
+   "twitter:description": "Tarifs IPTV Meilleuriptv : 1 mois 12 €, 3 mois 25 €, 6 mois 30 €, 12 mois 60 €. 32 000+ chaînes, 4K incluse, essai gratuit 24 h, sans engagement.",
+   "body_class": "wp-singular page-template-default page page-tarifs wp-embed-responsive wp-theme-meilleuriptv"
+  },
+  "type": "page",
+  "date": "2026-12-14T20:12:52",
+  "modified": "2026-12-14T20:12:52",
+  "key": "tarifs",
+  "crumb": "Tarifs"
+ },
+ {
   "path": "/remboursement/",
   "meta": {
    "title": "Politique de remboursement - meilleuriptvtv.com",

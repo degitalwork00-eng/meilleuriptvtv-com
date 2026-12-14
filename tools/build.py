@@ -195,12 +195,12 @@ def home_faq(main, marker="faq-list"):
         for q, a in items]}
 
 
-def home_offers(meta):
+def home_offers(meta, path="/"):
     """Product + Offer : les 4 formules réelles de site-config.json (aucune note, aucun avis)."""
-    prod = {"@type": "Product", "@id": DOMAIN + "/#abonnement", "name": "Abonnement IPTV " + CFG["brand"],
+    prod = {"@type": "Product", "@id": abs_url(path) + "#abonnement", "name": "Abonnement IPTV " + CFG["brand"],
             "brand": {"@type": "Brand", "name": CFG["brand"]},
             "offers": [{"@type": "Offer", "name": "%s — %s" % (p["name"], p["duration"]), "price": p["price"],
-                        "priceCurrency": CFG["currency_code"], "url": DOMAIN + "/",
+                        "priceCurrency": CFG["currency_code"], "url": abs_url(path),
                         "availability": "https://schema.org/InStock"} for p in CFG["plans"]]}
     if meta.get("og:image"):
         prod["image"] = abs_url(meta["og:image"].replace("https://meilleuriptvtv.com", ""))
@@ -219,6 +219,12 @@ def jsonld(page, meta, h1, main=""):
         if faq:
             graph.append(faq)
         graph.append(home_offers(meta))
+    if path == "/tarifs/":  # SEO Phase 3 : FAQ visible (5 Q/R) + les 4 formules réelles
+        faq = home_faq(main)
+        if faq:
+            faq["@id"] = abs_url(path) + "#faq"
+            graph.append(faq)
+        graph.append(home_offers(meta, path))
     if path in CITY_PATHS:
         faq = home_faq(main, "city-faq")  # uniquement les 3 Q/R locales visibles
         if faq:
@@ -249,7 +255,7 @@ def jsonld(page, meta, h1, main=""):
             cat = next((p for p in PAGES if p["type"] == "category" and p["category"]["slug"] == page["categories"][0]), None)
             if cat:
                 crumbs.append((cat["category"]["name"], cat["path"]))
-        crumbs.append((h1 or meta["title"], path))
+        crumbs.append((page.get("crumb") or h1 or meta["title"], path))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": abs_url(u)} for i, (n, u) in enumerate(crumbs)]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
