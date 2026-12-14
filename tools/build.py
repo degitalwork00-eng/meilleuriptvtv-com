@@ -198,7 +198,7 @@ def home_faq(main, marker="faq-list"):
 def home_offers(meta, path="/"):
     """Product + Offer : les 4 formules réelles de site-config.json (aucune note, aucun avis)."""
     prod = {"@type": "Product", "@id": abs_url(path) + "#abonnement", "name": "Abonnement IPTV " + CFG["brand"],
-            "brand": {"@type": "Brand", "name": CFG["brand"]},
+            "brand": {"@type": "Brand", "name": CFG["brand"]}, "description": CFG["product_description"],
             "offers": [{"@type": "Offer", "name": "%s — %s" % (p["name"], p["duration"]), "price": p["price"],
                         "priceCurrency": CFG["currency_code"], "url": abs_url(path),
                         "availability": "https://schema.org/InStock"} for p in CFG["plans"]]}
@@ -392,6 +392,9 @@ def build():
     sitemap = []
     for page in PAGES:
         meta = page["meta"]
+        if not meta.get("og:image") and page["type"] not in NOINDEX_TYPES:
+            # Image de partage par défaut (héro de l'accueil) pour les pages indexables sans image propre
+            meta = dict(meta, **CFG["default_og_image"])
         main = fill(open(os.path.join(ROOT, "content/main/%s.html" % page["key"]), encoding="utf-8").read(), page)
         main = fix_heading_order(main, page["path"])
         write(out_path(page["path"]), layout(page, meta, main))
