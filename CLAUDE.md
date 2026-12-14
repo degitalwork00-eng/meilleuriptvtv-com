@@ -4,7 +4,10 @@ Site statique généré (migration WordPress). URL de test : https://meilleuript
 
 Invariants :
 - Éditer seulement `site-config.json`, `content/`, `templates/`, `tools/build.py` ; puis `python3 tools/build.py`. Jamais le HTML généré.
-- Mêmes URLs (slash final), mêmes `<title>` et H1 que le live WordPress. Les doublons `-2` sont des 301 (site-config.json → redirects).
+- Mêmes URLs (slash final) que le live WordPress. Les doublons `-2` sont des 301 (site-config.json → redirects).
+- Titres / meta : ceux de `content/pages.json`. SEO Phase 1 (14 déc. 2026, validée par le propriétaire) : nouveaux titres/meta (accueil, blog, contact, à propos, 3 villes, 5 guides, 4 pages légales, 7 catégories) et H1 français des 7 catégories. Les autres H1 restent ceux du live.
+- Schema accueil : FAQPage généré depuis la FAQ visible + Product/Offer depuis site-config.json → plans. Jamais d'AggregateRating ni d'avis sans vrais avis fournis.
+- `modified` dans pages.json = date réelle de la dernière modification de la page (lastmod du sitemap).
 - Ne jamais inventer avis, chiffres, prix ou mentions légales. Prix : 12 / 25 / 30 / 60 € (site-config.json → plans).
 - WhatsApp : 212727866871 ; messages pré-remplis « Bonjour Meilleuriptv… ». Seul moyen de contact : aucune adresse e-mail sur le site (ni texte ni mailto:).
 - favicon.ico + favicon.svg présents ; titres sans saut de niveau (fix_heading_order) ; contraste ≥ 4,5:1 (assets/css/a11y.css généré).

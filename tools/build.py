@@ -177,7 +177,33 @@ def abs_url(path):
     return DOMAIN + path
 
 
-def jsonld(page, meta, h1):
+def home_faq(main):
+    """FAQPage : uniquement les questions/réponses visibles de la FAQ de l'accueil (texte exact)."""
+    i = main.find('faq-list')
+    if i < 0:
+        return None
+    items = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", main[i:], re.S)
+    if not items:
+        return None
+    return {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [
+        {"@type": "Question", "name": text_of(q),
+         "acceptedAnswer": {"@type": "Answer", "text": " ".join(text_of(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", a, re.S)) or text_of(a)}}
+        for q, a in items]}
+
+
+def home_offers(meta):
+    """Product + Offer : les 4 formules réelles de site-config.json (aucune note, aucun avis)."""
+    prod = {"@type": "Product", "@id": DOMAIN + "/#abonnement", "name": "Abonnement IPTV " + CFG["brand"],
+            "brand": {"@type": "Brand", "name": CFG["brand"]},
+            "offers": [{"@type": "Offer", "name": "%s — %s" % (p["name"], p["duration"]), "price": p["price"],
+                        "priceCurrency": CFG["currency_code"], "url": DOMAIN + "/",
+                        "availability": "https://schema.org/InStock"} for p in CFG["plans"]]}
+    if meta.get("og:image"):
+        prod["image"] = abs_url(meta["og:image"].replace("https://meilleuriptvtv.com", ""))
+    return prod
+
+
+def jsonld(page, meta, h1, main=""):
     path = page["path"]
     graph = []
     org = {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": CFG["brand"], "url": DOMAIN + "/"}
@@ -185,6 +211,10 @@ def jsonld(page, meta, h1):
             "inLanguage": CFG["language"], "publisher": {"@id": DOMAIN + "/#organization"}}
     if path == "/":
         graph += [org, site]
+        faq = home_faq(main)
+        if faq:
+            graph.append(faq)
+        graph.append(home_offers(meta))
     webpage = {"@type": "WebPage", "@id": abs_url(path) + "#webpage", "url": abs_url(path), "name": meta["title"],
                "inLanguage": CFG["language"], "isPartOf": {"@id": DOMAIN + "/#website"}}
     if meta.get("description"):
@@ -277,7 +307,7 @@ def head(page, meta, main):
         '<link rel="stylesheet" href="/assets/css/site.css?v=%s">' % ASSET_VER,
         '<link rel="stylesheet" href="/assets/css/wp.css?v=%s">' % ASSET_VER,
         '<link rel="stylesheet" href="/assets/css/a11y.css?v=%s">' % ASSET_VER,
-        '<script type="application/ld+json">%s</script>' % jsonld(page, meta, h1).replace("</", "<\\/"),
+        '<script type="application/ld+json">%s</script>' % jsonld(page, meta, h1, main).replace("</", "<\\/"),
     ]
     return "\n".join(out)
 
