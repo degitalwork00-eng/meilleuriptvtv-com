@@ -177,9 +177,13 @@ def abs_url(path):
     return DOMAIN + path
 
 
-def home_faq(main):
-    """FAQPage : uniquement les questions/réponses visibles de la FAQ de l'accueil (texte exact)."""
-    i = main.find('faq-list')
+NOINDEX_TYPES = ("category",)  # SEO Phase 2 : catégories en noindex, follow (hors sitemap, toujours en ligne)
+CITY_PATHS = ("/iptv-paris/", "/iptv-lyon/", "/iptv-marseille/")
+
+
+def home_faq(main, marker="faq-list"):
+    """FAQPage : uniquement les questions/réponses visibles de la FAQ (texte exact)."""
+    i = main.find(marker)
     if i < 0:
         return None
     items = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", main[i:], re.S)
@@ -215,6 +219,11 @@ def jsonld(page, meta, h1, main=""):
         if faq:
             graph.append(faq)
         graph.append(home_offers(meta))
+    if path in CITY_PATHS:
+        faq = home_faq(main, "city-faq")  # uniquement les 3 Q/R locales visibles
+        if faq:
+            faq["@id"] = abs_url(path) + "#faq"
+            graph.append(faq)
     webpage = {"@type": "WebPage", "@id": abs_url(path) + "#webpage", "url": abs_url(path), "name": meta["title"],
                "inLanguage": CFG["language"], "isPartOf": {"@id": DOMAIN + "/#website"}}
     if meta.get("description"):
@@ -266,7 +275,8 @@ def head(page, meta, main):
     if desc:
         out.append('<meta name="description" content="%s">' % attr(desc))
     out += [
-        '<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">',
+        '<meta name="robots" content="%s">' % ("noindex, follow" if page.get("type") in NOINDEX_TYPES else
+                                               "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"),
         '<link rel="canonical" href="%s">' % attr(canonical),
         '<meta property="og:locale" content="%s">' % CFG["og_locale"],
         '<meta property="og:type" content="%s">' % og_type,
@@ -384,7 +394,8 @@ def build():
             if src not in [i[0] for i in imgs]:
                 imgs.append((src, alt))
         lastmod = page.get("modified") or meta.get("article:modified_time") or meta.get("og:updated_time")
-        sitemap.append((page["path"], lastmod, imgs))
+        if page["type"] not in NOINDEX_TYPES:  # pages noindex : hors sitemap
+            sitemap.append((page["path"], lastmod, imgs))
 
     # 404
     nf_main = ('<main id="wp--skip-link--target" class="wp-block-group site-main is-layout-flow wp-block-group-is-layout-flow">\n'
