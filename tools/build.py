@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "6"
+ASSET_VER = "7"
 
 
 def esc(s):
@@ -389,6 +389,40 @@ def enhance_faq(main):
     return out
 
 
+# ---------- Phase 4 D6 : fenêtre « Comment pouvons-nous vous aider ? » (4 choix WhatsApp, site-config.json → wa_popup)
+# Ouverte par les liens WhatsApp génériques (message « J’ai une question ») : bouton flottant, pilule du pied de page,
+# liens génériques du contenu. Les liens d'essai et de commande par formule restent directs.
+GENERIC_WA_RE = re.compile(r'<a ((?:(?!>)[^>])*?href="https://wa\.me/[^"]*une%20question[^"]*"[^>]*)>')
+
+
+def wa_popup_html(auto):
+    import urllib.parse
+    P = CFG["wa_popup"]
+    assert len(P["options"]) == 4
+    icons = ("info", "cart", "help", "bug")
+    opts = "".join(
+        '<li><a class="wa-pop__opt" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener">'
+        '<span class="wa-pop__ico wa-pop__ico--%s" aria-hidden="true"></span>'
+        '<span class="wa-pop__label">%s</span><span class="wa-pop__chev" aria-hidden="true"></span></a></li>'
+        % (CFG["whatsapp"], urllib.parse.quote(o["message"], safe=""), icons[i], esc(o["label"]))
+        for i, o in enumerate(P["options"]))
+    js = open(os.path.join(ROOT, "templates/design-d6.js"), encoding="utf-8").read()
+    return (
+        '<div class="wa-pop" id="wa-pop" data-auto="%s" hidden>'
+        '<div class="wa-pop__backdrop" data-wa-close></div>'
+        '<div class="wa-pop__panel" role="dialog" aria-modal="true" aria-labelledby="wa-pop-title">'
+        '<button class="wa-pop__close" type="button" aria-label="Fermer" data-wa-close></button>'
+        '<p class="wa-pop__title" id="wa-pop-title">%s</p>'
+        '<ul class="wa-pop__list" role="list">%s</ul>'
+        '</div></div>\n<script>%s</script>\n' % ("1" if auto else "0", esc(P["title"]), opts, js)
+    )
+
+
+def mark_generic_wa(html_out):
+    """Ajoute data-wa-popup aux liens WhatsApp génériques (le href reste intact : sans JS, WhatsApp s'ouvre directement)."""
+    return GENERIC_WA_RE.sub(lambda m: m.group(0) if "data-wa-popup" in m.group(1) else "<a data-wa-popup %s>" % m.group(1), html_out)
+
+
 def layout(page, meta, main):
     hdr = fill(HEADER).replace(">Skip to content<", ">Aller au contenu<")
     hdr = hdr.replace('aria-label="Open menu"', 'aria-label="Ouvrir le menu" aria-expanded="false"').replace('aria-label="Close menu"', 'aria-label="Fermer le menu"')
@@ -402,8 +436,8 @@ def layout(page, meta, main):
     return (
         '<!DOCTYPE html>\n<html lang="%s">\n<head>\n<script>document.documentElement.classList.add("js")</script>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n%s%s'
         "<script>%s</script>\n<script src=\"/assets/js/site.js?v=%s\" defer></script>\n<script>%s</script>\n</body>\n</html>\n"
-        % (CFG["language"], head_html, attr(body_class), hdr, main, fill(FOOTER),
-           trial_bar_html() if bar else "", faq_js, settings_js(), ASSET_VER, NAV_JS)
+        % (CFG["language"], head_html, attr(body_class), hdr, mark_generic_wa(main), mark_generic_wa(fill(FOOTER)),
+           (trial_bar_html() if bar else "") + wa_popup_html(auto=bar), faq_js, settings_js(), ASSET_VER, NAV_JS)
     )
 
 
@@ -517,7 +551,7 @@ def build():
     write(os.path.join(ROOT, "assets/css/a11y.css"), a11y_css())
     # Phase 4 : feuilles de design (D1 en-tête + héro, D3 confort de lecture), concaténées dans l'ordre
     write(os.path.join(ROOT, "assets/css/design.css"),
-          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css", "design-d4.css", "design-d5.css")))
+          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css", "design-d4.css", "design-d5.css", "design-d6.css")))
     for f in FIXES:
         print("titre corrigé :", f)
     print("OK : %d pages, sitemap %d URLs, %d redirections" % (len(PAGES), len(sitemap), len(redirects)))

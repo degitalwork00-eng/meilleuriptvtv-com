@@ -1,0 +1,80 @@
+/* Phase 4 — design D6 : fenêtre WhatsApp « Comment pouvons-nous vous aider ? ».
+   Source : templates/design-d6.css → ajouté à assets/css/design.css par tools/build.py.
+   Verre = règle du propriétaire (CLAUDE.md) : panneau 16–22 % sombre, flou 10 px, saturation 155 %,
+   bordure claire, reflet haut ; options en pastilles sombres translucides pour garder le texte lisible. */
+
+.wa-pop[hidden] { display: none; }
+.wa-pop { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+html.wa-pop-lock, html.wa-pop-lock body { overflow: hidden; }
+
+.wa-pop__backdrop { position: absolute; inset: 0; background: rgba(6, 7, 10, .55); opacity: 0; }
+
+.wa-pop__panel {
+  position: relative; width: min(440px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box;
+  padding: 26px 22px 22px; border-radius: 22px; color: #fff;
+  background: linear-gradient(180deg, rgba(10, 12, 18, .22), rgba(10, 12, 18, .18));
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  backdrop-filter: blur(10px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, .2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 1px 0 0 rgba(255, 255, 255, .06), 0 24px 60px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translateY(12px) scale(.98);
+}
+.wa-pop.is-open .wa-pop__backdrop { opacity: 1; }
+.wa-pop.is-open .wa-pop__panel { opacity: 1; transform: none; }
+
+.wa-pop__title {
+  margin: 0 44px 18px 4px; font: 800 20px/1.25 var(--font-head); color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 14px rgba(0, 0, 0, .55);
+}
+.wa-pop__close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(10, 12, 18, .45); border: 1px solid rgba(255, 255, 255, .18); color: #fff; cursor: pointer;
+}
+.wa-pop__close::before, .wa-pop__close::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px; border-radius: 2px; background: currentColor;
+}
+.wa-pop__close::before { transform: rotate(45deg); }
+.wa-pop__close::after { transform: rotate(-45deg); }
+.wa-pop__close:hover { background: rgba(10, 12, 18, .65); }
+
+.wa-pop__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wa-pop__opt {
+  display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 14px 10px 12px; box-sizing: border-box;
+  border-radius: 14px; text-decoration: none; color: #fff; font: 600 15px/1.35 var(--font-body);
+  background: rgba(10, 12, 18, .5); border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.wa-pop__opt:hover { background: rgba(10, 12, 18, .68); border-color: rgba(230, 57, 70, .6); color: #fff; }
+.wa-pop__opt:focus-visible, .wa-pop__close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wa-pop__label { flex: 1 1 auto; min-width: 0; }
+
+/* petite icône dans une pastille ronde (rouge / or) */
+.wa-pop__ico {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; position: relative;
+  background: rgba(230, 57, 70, .16); border: 1px solid rgba(230, 57, 70, .5);
+}
+.wa-pop__ico::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; background: #ff8a94;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+.wa-pop__ico--info { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E"); }
+.wa-pop__ico--cart { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2l2.4 11h10.2L20 8H6.2'/%3E%3Ccircle cx='9' cy='19.5' r='1.3'/%3E%3Ccircle cx='17' cy='19.5' r='1.3'/%3E%3C/svg%3E"); }
+.wa-pop__ico--help { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.3'/%3E%3C/svg%3E"); }
+.wa-pop__ico--bug { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='8' width='10' height='12' rx='5'/%3E%3Cpath d='M12 8v12M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M9 6l-1.5-2M15 6l1.5-2'/%3E%3C/svg%3E"); }
+.wa-pop__ico--info, .wa-pop__ico--bug {   /* or pour info et bug, rouge pour commander et aide */ background: rgba(245, 184, 46, .14); border-color: rgba(245, 184, 46, .5); }
+.wa-pop__ico--info::before, .wa-pop__ico--bug::before { background: #f5c75a; }
+.wa-pop__chev { flex: none; width: 8px; height: 8px; border-top: 2px solid rgba(255, 255, 255, .7); border-right: 2px solid rgba(255, 255, 255, .7); transform: rotate(45deg); margin-right: 4px; }
+
+/* Mobile : feuille en bas d'écran */
+@media (max-width: 700px) {
+  .wa-pop { align-items: flex-end; padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .wa-pop__panel { width: 100%; max-height: calc(100vh - 24px); border-radius: 20px; padding: 22px 16px 16px; transform: translateY(40px); }
+  .wa-pop__title { font-size: 18px; margin-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-pop__backdrop { transition: opacity .24s ease; }
+  .wa-pop__panel { transition: opacity .24s ease, transform .26s ease; }
+  .wa-pop__opt { transition: background-color .18s ease, border-color .18s ease; }
+}
