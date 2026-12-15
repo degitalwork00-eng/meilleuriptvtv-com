@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "4"
+ASSET_VER = "5"
 
 
 def esc(s):
@@ -340,15 +340,42 @@ def settings_js():
     return "window.meilleuriptvSettings = %s;" % json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
 
 
+# ---------- Phase 4 D4 : barre « Essai gratuit 24 h » (mobile seulement, cf. templates/design-d4.*)
+TRIAL_BAR_PAGES = ("/", "/tarifs/", "/blog/", "/a-propos/") + CITY_PATHS
+TRIAL_BAR_EXCLUDE = ("/essai-gratuit/",)
+
+
+def has_trial_bar(page):
+    p = page["path"]
+    return p not in TRIAL_BAR_EXCLUDE and (p in TRIAL_BAR_PAGES or page.get("type") == "post")
+
+
+def trial_bar_html():
+    """Lien WhatsApp repris tel quel de la page /essai-gratuit/ (même message d'essai), jamais réécrit ici."""
+    src = open(os.path.join(ROOT, "content/main/essai-gratuit.html"), encoding="utf-8").read()
+    m = re.search(r'href="(https://wa\.me/\{\{whatsapp\}\}\?text=[^"]*essai%20gratuit%20de%2024%20h[^"]*)"', src)
+    assert m, "lien d'essai introuvable dans essai-gratuit.html"
+    js = open(os.path.join(ROOT, "templates/design-d4.js"), encoding="utf-8").read()
+    return fill(
+        '<aside class="trial-bar" id="trial-bar" aria-label="Essai gratuit">'
+        '<span class="trial-bar__text"><span class="trial-bar__title">Essai gratuit 24 h</span>'
+        '<span class="trial-bar__sub">Sans engagement</span></span>'
+        '<a class="trial-bar__btn" href="%s" target="_blank" rel="noopener" data-wa="1">Essayer</a></aside>\n' % m.group(1)
+    ) + "<script>%s</script>\n" % js
+
+
 def layout(page, meta, main):
     hdr = fill(HEADER).replace(">Skip to content<", ">Aller au contenu<")
     hdr = hdr.replace('aria-label="Open menu"', 'aria-label="Ouvrir le menu" aria-expanded="false"').replace('aria-label="Close menu"', 'aria-label="Fermer le menu"')
     i = hdr.find("</a>") + 4  # après le lien d'évitement
     hdr = hdr[:i] + '<div class="wp-site-blocks">' + hdr[i:]
+    bar = has_trial_bar(page)
+    body_class = meta["body_class"] + (" has-trial-bar" if bar else "")
     return (
-        '<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n'
+        '<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n%s'
         "<script>%s</script>\n<script src=\"/assets/js/site.js?v=%s\" defer></script>\n<script>%s</script>\n</body>\n</html>\n"
-        % (CFG["language"], head(page, meta, main), attr(meta["body_class"]), hdr, main, fill(FOOTER), settings_js(), ASSET_VER, NAV_JS)
+        % (CFG["language"], head(page, meta, main), attr(body_class), hdr, main, fill(FOOTER),
+           trial_bar_html() if bar else "", settings_js(), ASSET_VER, NAV_JS)
     )
 
 
@@ -462,7 +489,7 @@ def build():
     write(os.path.join(ROOT, "assets/css/a11y.css"), a11y_css())
     # Phase 4 : feuilles de design (D1 en-tête + héro, D3 confort de lecture), concaténées dans l'ordre
     write(os.path.join(ROOT, "assets/css/design.css"),
-          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css")))
+          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css", "design-d4.css")))
     for f in FIXES:
         print("titre corrigé :", f)
     print("OK : %d pages, sitemap %d URLs, %d redirections" % (len(PAGES), len(sitemap), len(redirects)))
