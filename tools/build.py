@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "5"
+ASSET_VER = "6"
 
 
 def esc(s):
@@ -364,18 +364,46 @@ def trial_bar_html():
     ) + "<script>%s</script>\n" % js
 
 
+# ---------- Phase 4 D5 : FAQ en accordéon accessible (bouton + aria-expanded), texte inchangé et toujours dans le DOM.
+# Le JSON-LD FAQPage est calculé AVANT cette transformation, sur le <details>/<summary> d'origine (même texte).
+FAQ_DETAILS_RE = re.compile(r'<details\b([^>]*)>\s*<summary>(.*?)</summary>(.*?)</details>', re.S)
+
+
+def enhance_faq(main):
+    n = [0]
+
+    def item(m):
+        n[0] += 1
+        k = n[0]
+        is_open = re.search(r'\bopen\b', m.group(1)) is not None
+        return (
+            '<div class="faq-item%s">'
+            '<button class="faq-q" type="button" id="faq-q-%d" aria-expanded="%s" aria-controls="faq-a-%d">'
+            '<span class="faq-q-text">%s</span><span class="faq-ico" aria-hidden="true"></span></button>'
+            '<div class="faq-a" id="faq-a-%d" role="region" aria-labelledby="faq-q-%d"><div class="faq-a-inner">%s</div></div>'
+            '</div>' % (" is-open" if is_open else "", k, "true" if is_open else "false", k, m.group(2), k, k, m.group(3).strip())
+        )
+
+    out = FAQ_DETAILS_RE.sub(item, main)
+    assert "<details" not in out, "FAQ <details> non converti"
+    return out
+
+
 def layout(page, meta, main):
     hdr = fill(HEADER).replace(">Skip to content<", ">Aller au contenu<")
     hdr = hdr.replace('aria-label="Open menu"', 'aria-label="Ouvrir le menu" aria-expanded="false"').replace('aria-label="Close menu"', 'aria-label="Fermer le menu"')
     i = hdr.find("</a>") + 4  # après le lien d'évitement
     hdr = hdr[:i] + '<div class="wp-site-blocks">' + hdr[i:]
+    head_html = head(page, meta, main)  # JSON-LD à partir du balisage d'origine
+    main = enhance_faq(main)
+    faq_js = ("<script>%s</script>\n" % open(os.path.join(ROOT, "templates/design-d5.js"), encoding="utf-8").read()) if 'class="faq-item' in main else ""
     bar = has_trial_bar(page)
     body_class = meta["body_class"] + (" has-trial-bar" if bar else "")
     return (
-        '<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n%s'
+        '<!DOCTYPE html>\n<html lang="%s">\n<head>\n<script>document.documentElement.classList.add("js")</script>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n%s%s'
         "<script>%s</script>\n<script src=\"/assets/js/site.js?v=%s\" defer></script>\n<script>%s</script>\n</body>\n</html>\n"
-        % (CFG["language"], head(page, meta, main), attr(body_class), hdr, main, fill(FOOTER),
-           trial_bar_html() if bar else "", settings_js(), ASSET_VER, NAV_JS)
+        % (CFG["language"], head_html, attr(body_class), hdr, main, fill(FOOTER),
+           trial_bar_html() if bar else "", faq_js, settings_js(), ASSET_VER, NAV_JS)
     )
 
 
@@ -489,7 +517,7 @@ def build():
     write(os.path.join(ROOT, "assets/css/a11y.css"), a11y_css())
     # Phase 4 : feuilles de design (D1 en-tête + héro, D3 confort de lecture), concaténées dans l'ordre
     write(os.path.join(ROOT, "assets/css/design.css"),
-          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css", "design-d4.css")))
+          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css", "design-d4.css", "design-d5.css")))
     for f in FIXES:
         print("titre corrigé :", f)
     print("OK : %d pages, sitemap %d URLs, %d redirections" % (len(PAGES), len(sitemap), len(redirects)))
