@@ -1,0 +1,155 @@
+/* Phase 4 — design D1 : en-tête (verre sombre) + héro de l'accueil.
+   Source : templates/design-d1.css → publié par tools/build.py dans assets/css/design.css.
+   Identité Meilleuriptv : fond #111, rouge (var(--red) = #d32a37 derrière du texte blanc), or #f5b82e, Archivo / Inter. */
+
+:root { --glass: rgba(14, 14, 16, .72); --glass-strong: rgba(12, 12, 14, .9); --glass-line: rgba(255, 255, 255, .08); --gold: #f5b82e; }
+
+/* ---------- Bandeau d'information */
+.notice .notice-close { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
+.notice .notice-close:hover { background: rgba(0, 0, 0, .18); }
+
+/* ---------- En-tête collant, verre sombre
+   Le conteneur WordPress (bandeau + en-tête) limitait le « sticky » à sa propre hauteur :
+   display: contents rend l'en-tête collant sur toute la page (le bandeau, lui, défile). */
+.wp-block-template-part:has(> .site-header) { display: contents; }
+.site-header {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+}
+.site-header.is-scrolled {
+  background: var(--glass-strong);
+  border-bottom-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+
+/* Liens du menu : survol / page en cours en rouge, trait rouge dessous */
+.site-header .nav .wp-block-navigation-item__content { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
+.site-header .nav .wp-block-navigation-item__content::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; border-radius: 2px;
+  background: var(--red); transform: scaleX(0); transform-origin: left center;
+}
+.site-header .nav .wp-block-navigation-item__content:hover,
+.site-header .nav .wp-block-navigation-item__content.is-current { color: var(--red-text); }
+.site-header .nav .wp-block-navigation-item__content:hover::after,
+.site-header .nav .wp-block-navigation-item__content.is-current::after { transform: scaleX(1); }
+
+/* Focus clavier visible (or) */
+.site-header a:focus-visible, .site-header button:focus-visible, .notice button:focus-visible,
+.hero-content a:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px;
+}
+.site-header .header-cta .wp-block-button__link:focus-visible { border-radius: 999px; }
+
+/* Bouton « → Commander » : pilule rouge avec halo */
+.site-header .header-cta .wp-block-button__link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 10px 22px; border-radius: 999px;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 14px; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 6px 20px rgba(211, 42, 55, .45), 0 0 34px rgba(211, 42, 55, .28);
+}
+.site-header .header-cta .wp-block-button__link:hover {
+  background: #c02532; color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 26px rgba(211, 42, 55, .6), 0 0 44px rgba(211, 42, 55, .4);
+}
+
+/* Menu mobile (bouton WordPress sous 960 px) */
+@media (max-width: 960px) {
+  .site-header .header-row { gap: 10px; }
+  .site-header .header-cta { display: flex; margin-left: auto; order: 2; }
+  .site-header .nav, .site-header .wp-block-navigation.nav { margin: 0; order: 3; flex: none; }
+  .site-header .header-cta .wp-block-button__link { padding: 9px 16px; font-size: 13px; }
+  .site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    width: 44px; height: 44px; border-radius: 12px; border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04);
+  }
+  .site-header .wp-block-navigation__responsive-container.is-menu-open {
+    background: rgba(12, 12, 14, .97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  }
+  .site-header .wp-block-navigation__responsive-container-close {
+    width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px;
+  }
+  .site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+    display: flex; min-height: 52px; padding: 0 4px; font-size: 17px;
+  }
+  .site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content::after { bottom: 10px; right: auto; width: 28px; }
+}
+@media (max-width: 380px) {
+  .site-header .logo-word { font-size: 22px; }
+  .site-header .header-cta .wp-block-button__link { padding: 9px 13px; }
+}
+
+/* ---------- Héro de l'accueil : photo, voile sombre, panneau de verre */
+.hero-home .hero-bg::after { pointer-events: none; }
+.hero-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 20, 24, .66), rgba(12, 12, 14, .8));
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+  padding: 34px 36px 30px;
+}
+.hero-panel h1 { text-shadow: none; }
+.hero-panel > p { color: #eceef2; text-shadow: none; }
+
+/* Pastilles de confiance */
+.hero-chips { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 36px;
+  padding: 7px 14px 7px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  color: #f2f3f5; font-size: 13px; font-weight: 600; line-height: 1.25;
+}
+.hero-chip-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(245, 184, 46, .18), 0 0 10px rgba(245, 184, 46, .55); }
+
+/* Bureau : photo à droite, texte à gauche sur un voile sombre (la famille et la TV restent visibles) */
+@media (min-width: 1024px) {
+  .hero-home {
+    min-height: clamp(600px, calc(100svh - 114px), 820px);
+    padding: 56px 0; align-items: center; text-align: left;
+  }
+  .hero-home .hero-bg { background: #0c0c0d; }
+  .hero-home .wp-block-image.hero-photo { left: 34%; right: 0; top: 0; bottom: 0; width: auto; height: auto; margin: 0; }
+  .hero-home .wp-block-image.hero-photo img { object-position: 68% 42%; }
+  .hero-home .hero-bg::after {
+    height: auto; inset: 0;
+    background:
+      linear-gradient(90deg, #0c0c0d 0%, #0c0c0d 33%, rgba(12, 12, 13, .82) 40%, rgba(12, 12, 13, .35) 55%, rgba(12, 12, 13, 0) 70%),
+      linear-gradient(0deg, #111 0%, rgba(17, 17, 17, .55) 14%, rgba(17, 17, 17, 0) 32%),
+      linear-gradient(180deg, rgba(12, 12, 13, .55) 0%, rgba(12, 12, 13, 0) 16%);
+  }
+  .hero-panel { max-width: 600px; }
+  .hero-panel > p { margin-left: 0; margin-right: 0; font-size: 15px; }
+  .hero-panel .wp-block-buttons { justify-content: flex-start; }
+}
+
+/* Mobile / tablette : photo en haut, recadrage plus haut (TV + famille), panneau qui chevauche le bas */
+@media (max-width: 1023px) {
+  .hero-home { padding: calc(min(84vw, 620px) - 64px) 0 28px; min-height: 0; }
+  .hero-home .wp-block-image.hero-photo,
+  .hero-home .hero-bg::after { height: min(84vw, 620px); }
+  .hero-home .wp-block-image.hero-photo img { object-position: 54% 58%; }
+  .hero-home .hero-bg::after {
+    background: linear-gradient(180deg, rgba(12, 12, 13, .35) 0%, rgba(12, 12, 13, 0) 22%, rgba(12, 12, 13, 0) 50%, rgba(17, 17, 17, .85) 82%, #111 100%);
+  }
+  .hero-home .hero-content { width: min(720px, calc(100% - 24px)); padding-inline: 0; }
+  .hero-panel { padding: 24px 18px 20px; border-radius: 18px; }
+  .hero-chips { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .hero-panel .wp-block-buttons, .hero-panel .wp-block-button { width: 100%; }
+  .hero-panel .wp-block-button__link { display: block; width: 100%; text-align: center; }
+  .hero-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-chip { justify-content: center; text-align: center; padding: 8px 10px; font-size: 12px; border-radius: 14px; }
+}
+
+/* Animations seulement si le visiteur les accepte */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .site-header .nav .wp-block-navigation-item__content::after { transition: transform .22s ease; }
+  .site-header .header-cta .wp-block-button__link { transition: box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
+  .site-header .header-cta .wp-block-button__link:hover { transform: translateY(-1px); }
+}

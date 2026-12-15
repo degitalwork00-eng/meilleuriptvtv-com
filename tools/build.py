@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "1"
+ASSET_VER = "2"
 
 
 def esc(s):
@@ -323,12 +323,14 @@ def head(page, meta, main):
         '<link rel="stylesheet" href="/assets/css/site.css?v=%s">' % ASSET_VER,
         '<link rel="stylesheet" href="/assets/css/wp.css?v=%s">' % ASSET_VER,
         '<link rel="stylesheet" href="/assets/css/a11y.css?v=%s">' % ASSET_VER,
+        '<link rel="stylesheet" href="/assets/css/design.css?v=%s">' % ASSET_VER,  # Phase 4 (templates/design-d1.css)
         '<script type="application/ld+json">%s</script>' % jsonld(page, meta, h1, main).replace("</", "<\\/"),
     ]
     return "\n".join(out)
 
 
-NAV_JS = """(function(){var n=document.querySelector('.site-header .wp-block-navigation');if(!n)return;var c=n.querySelector('.wp-block-navigation__responsive-container'),o=n.querySelector('.wp-block-navigation__responsive-container-open'),x=n.querySelector('.wp-block-navigation__responsive-container-close'),d=n.querySelector('.wp-block-navigation__responsive-dialog');function open(){c.classList.add('has-modal-open','is-menu-open');document.documentElement.classList.add('has-modal-open');d.setAttribute('aria-modal','true');d.setAttribute('role','dialog');o.setAttribute('aria-expanded','true');if(x)x.focus();}function close(){c.classList.remove('has-modal-open','is-menu-open');document.documentElement.classList.remove('has-modal-open');d.removeAttribute('aria-modal');d.removeAttribute('role');o.setAttribute('aria-expanded','false');}o.addEventListener('click',open);if(x)x.addEventListener('click',function(){close();o.focus();});c.addEventListener('keydown',function(e){if(e.key==='Escape'){close();o.focus();}});c.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});})();"""
+NAV_JS = """(function(){var n=document.querySelector('.site-header .wp-block-navigation');if(!n)return;var c=n.querySelector('.wp-block-navigation__responsive-container'),o=n.querySelector('.wp-block-navigation__responsive-container-open'),x=n.querySelector('.wp-block-navigation__responsive-container-close'),d=n.querySelector('.wp-block-navigation__responsive-dialog');function open(){c.classList.add('has-modal-open','is-menu-open');document.documentElement.classList.add('has-modal-open');d.setAttribute('aria-modal','true');d.setAttribute('role','dialog');o.setAttribute('aria-expanded','true');if(x)x.focus();}function close(){c.classList.remove('has-modal-open','is-menu-open');document.documentElement.classList.remove('has-modal-open');d.removeAttribute('aria-modal');d.removeAttribute('role');o.setAttribute('aria-expanded','false');}o.addEventListener('click',open);if(x)x.addEventListener('click',function(){close();o.focus();});c.addEventListener('keydown',function(e){if(e.key==='Escape'){close();o.focus();}});c.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});})();
+(function(){var h=document.querySelector('.site-header');if(!h)return;var t=false;function u(){h.classList.toggle('is-scrolled',window.scrollY>8);t=false;}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});u();})();"""
 
 
 def settings_js():
@@ -458,6 +460,7 @@ def build():
     write(os.path.join(ROOT, "vercel.json"), json.dumps(vercel, ensure_ascii=False, indent=2) + "\n")
     favicons()
     write(os.path.join(ROOT, "assets/css/a11y.css"), a11y_css())
+    write(os.path.join(ROOT, "assets/css/design.css"), open(os.path.join(ROOT, "templates/design-d1.css"), encoding="utf-8").read())
     for f in FIXES:
         print("titre corrigé :", f)
     print("OK : %d pages, sitemap %d URLs, %d redirections" % (len(PAGES), len(sitemap), len(redirects)))
