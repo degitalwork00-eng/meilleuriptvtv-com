@@ -1,0 +1,113 @@
+/* Phase 4 — design D3 : confort de lecture (corps de page uniquement).
+   Source : templates/design-d3.css → ajouté à assets/css/design.css par tools/build.py (après D1).
+   Hors périmètre, volontairement protégés : en-tête, bandeau, héro de l'accueil (D1), cartes de prix (D2),
+   pied de page (D5) — ils sont hors de .site-main ou remis à leurs valeurs d'origine ci-dessous. */
+
+/* ---------- Base du contenu : 16 px, interligne confortable, gris secondaire plus doux */
+.site-main {
+  font-size: 16px;
+  line-height: 1.72;
+  --muted: #b3ada4;              /* gris chaud (contraste 7,1 à 8,5:1 sur les fonds sombres du site) */
+}
+/* Zones validées ou en attente : valeurs d'origine conservées */
+.site-main :is(.hero-home, .plans) { font-size: 15px; line-height: 1.75; --muted: #8d929b; }
+
+/* Paragraphes : espacement de 1em déjà assuré par site.css (p) et wp.css (.prose p) */
+
+/* ---------- Chapeaux / introductions */
+.site-main .lede,
+.site-main .pricing-head p {
+  font-size: 16px; line-height: 1.7; max-width: 38rem;   /* ≈ 70–75 caractères en français */
+  margin-left: auto; margin-right: auto;
+}
+.site-main .section .intro,
+.site-main .page-hero .intro { line-height: 1.7; max-width: 38rem; }
+.site-main .footnote { font-size: 13px; line-height: 1.6; max-width: 44rem; margin-left: auto; margin-right: auto; }
+
+/* ---------- Textes des cartes et blocs de l'accueil (13–14 px → 15–16 px) */
+.site-main :is(.trio-card, .trust-card, .split-text) p { font-size: 15px; line-height: 1.65; }
+.site-main .zig p { font-size: 15px; line-height: 1.7; text-align: left; color: #cdc8c0; }
+.site-main :is(.seo-grid, .why4) p { font-size: 16px; line-height: 1.7; }
+.site-main .dev-icons :is(div, a) { font-size: 13px; }
+.site-main .stats4 :is(span, .stat-label) { font-size: 13px; }
+
+/* ---------- Articles, guides, pages villes et légales */
+.site-main .prose p,
+.site-main .prose li { font-size: 16px; line-height: 1.72; }
+/* longueur de ligne ≈ 68–75 caractères sur ordinateur (38rem ≈ 608 px en Inter 16 px) ;
+   tableaux, images, encadrés et FAQ gardent toute la largeur */
+.site-main .prose > :is(p, ul, ol, h2, h3, h4),
+.site-main .prose .wp-block-post-content > :is(p, ul, ol, h2, h3, h4) { max-width: 38rem; }
+.site-main .prose :is(p, h2, h3).has-text-align-center { margin-left: auto; margin-right: auto; }
+.site-main .prose :is(ul, ol) { gap: 10px; }
+.site-main .prose ul li::before { top: 11px; }
+.site-main .prose ol li::before { top: 3px; }
+.site-main .prose h2 { margin-bottom: 18px; }
+.site-main .prose h3 { margin: 30px 0 12px; }
+.site-main .prose .callout p { font-size: 16px; }
+
+/* Tableaux : même rythme, cellules aérées, défilement dans leur cadre sur mobile */
+.site-main .prose :is(table, .wp-block-table table) { font-size: 16px; line-height: 1.6; }
+.site-main .prose :is(th, td),
+.site-main .prose .wp-block-table :is(th, td) { padding: 12px 14px; vertical-align: top; }
+.site-main .wp-block-table.compare table { font-size: 15px; line-height: 1.55; }
+.site-main :is(.prose .wp-block-table, .prose .table-wrap, .compare-wrap) { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* FAQ : réponses en 16 px / 1,7 */
+.site-main .faq-list summary { font-size: 15px; line-height: 1.45; }
+.site-main .faq-list :is(details p, .wp-block-details > p) {
+  font-size: 16px; line-height: 1.7; padding: 18px 22px;
+  padding-right: max(22px, calc(100% - 38rem - 22px));   /* fond pleine largeur, texte ≈ 75 caractères max */
+}
+
+/* ---------- Petits textes : rien d'essentiel sous 13 px (étiquettes décoratives en majuscules : 12 px) */
+.site-main .stat-label,
+.site-main .poster .p-sub,
+.site-main .wp-block-table.compare th,
+.site-main .field label,
+.site-main .form label { font-size: 13px; }
+.site-main .field label, .site-main .form label { letter-spacing: .08em; line-height: 1.3; }
+.site-main .kicker,
+.site-main .toc h4,
+.site-main .toc-devices h4,
+.site-main .pill,
+.site-main .p-cat,
+.site-main .p-cat a { font-size: 12px; }
+.site-main .p-cat a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; vertical-align: middle; }
+/* vignettes du blog : le lien de l'image remplit exactement son cadre 16:9 (il débordait de 36 px, masqué, et recouvrait l'étiquette) */
+.site-main .post-grid .post .g-img > a { position: absolute; inset: 0; display: block; }
+.site-main .post-grid .post .g-img > a img { object-position: center top; }   /* même cadrage qu’avant (haut de l’image) */
+.site-main .wp-block-post-terms.p-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 24px; line-height: 24px; }
+.site-main .crumbs,
+.site-main .meta,
+.site-main .method small,
+.site-main .method > .wp-block-group p.small,
+.site-main .toc .cta-box p { font-size: 13px; }
+.site-main .post-grid .post .wp-block-post-excerpt p,
+.site-main .post p { font-size: 14px; line-height: 1.6; }
+
+/* ---------- Liens dans le texte : couleur + soulignement, survol visible, focus clavier */
+.site-main :is(.prose, .lede, .intro, .seo-grid, .why4, .faq-list, .callout, .split-text, .pricing-head) a:not(.wp-block-button__link):not(.btn):not(.wp-element-button) {
+  color: var(--red-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(242, 94, 106, .55);
+}
+.site-main :is(.prose, .lede, .intro, .seo-grid, .why4, .faq-list, .callout, .split-text, .pricing-head) a:not(.wp-block-button__link):not(.btn):not(.wp-element-button):hover {
+  color: #fff;
+  text-decoration-color: var(--red-text);
+  text-decoration-thickness: 2px;
+}
+.site-main .prose .related a { text-decoration: none; }
+.site-main a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- Rythme des sections : 70 px sur ordinateur, plus compact sur mobile */
+@media (max-width: 760px) {
+  .site-main .section { padding: 52px 0; }
+  .site-main .section-tight { padding: 34px 0; }
+  .site-main .prose h2 { margin-top: 38px; }
+  /* tableaux : colonnes à la taille du contenu (moins de retours à la ligne), défilement dans le cadre */
+  .site-main .prose .wp-block-table table { table-layout: auto; min-width: 620px; }
+  .site-main .prose .wp-block-table th { white-space: nowrap; }
+}

@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "3"
+ASSET_VER = "4"
 
 
 def esc(s):
@@ -460,7 +460,9 @@ def build():
     write(os.path.join(ROOT, "vercel.json"), json.dumps(vercel, ensure_ascii=False, indent=2) + "\n")
     favicons()
     write(os.path.join(ROOT, "assets/css/a11y.css"), a11y_css())
-    write(os.path.join(ROOT, "assets/css/design.css"), open(os.path.join(ROOT, "templates/design-d1.css"), encoding="utf-8").read())
+    # Phase 4 : feuilles de design (D1 en-tête + héro, D3 confort de lecture), concaténées dans l'ordre
+    write(os.path.join(ROOT, "assets/css/design.css"),
+          "\n".join(open(os.path.join(ROOT, "templates", f), encoding="utf-8").read() for f in ("design-d1.css", "design-d3.css")))
     for f in FIXES:
         print("titre corrigé :", f)
     print("OK : %d pages, sitemap %d URLs, %d redirections" % (len(PAGES), len(sitemap), len(redirects)))
