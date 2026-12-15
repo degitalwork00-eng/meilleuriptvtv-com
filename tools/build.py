@@ -26,7 +26,7 @@ CARDS = json.load(open(os.path.join(ROOT, "content/cards.json"), encoding="utf-8
 HEADER = open(os.path.join(ROOT, "templates/header.html"), encoding="utf-8").read()
 FOOTER = open(os.path.join(ROOT, "templates/footer.html"), encoding="utf-8").read()
 DOMAIN = CFG["domain"].rstrip("/")
-ASSET_VER = "2"
+ASSET_VER = "3"
 
 
 def esc(s):

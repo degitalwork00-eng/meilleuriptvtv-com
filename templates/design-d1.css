@@ -84,24 +84,29 @@
 .hero-home .hero-bg::after { pointer-events: none; }
 .hero-panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(20, 20, 24, .66), rgba(12, 12, 14, .8));
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, .12);
+  /* verre clair (≈ 18–24 % de sombre) : la photo reste visible à travers */
+  background: linear-gradient(180deg, rgba(10, 12, 18, .22), rgba(10, 12, 18, .16));
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  backdrop-filter: blur(10px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 22px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),     /* reflet en haut */
+    inset 1px 0 0 rgba(255, 255, 255, .08),     /* reflet sur le côté */
+    0 24px 60px rgba(0, 0, 0, .28);
   padding: 34px 36px 30px;
 }
-.hero-panel h1 { text-shadow: none; }
-.hero-panel > p { color: #eceef2; text-shadow: none; }
+/* lisibilité : ombre portée douce plutôt qu'un panneau plus sombre */
+.hero-panel h1 { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 18px rgba(0, 0, 0, .55); }
+.hero-panel > p { color: #f1f2f5; text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 1px 12px rgba(0, 0, 0, .55); }
 
 /* Pastilles de confiance */
 .hero-chips { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-chip {
   display: inline-flex; align-items: center; gap: 9px; min-height: 36px;
   padding: 7px 14px 7px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
-  color: #f2f3f5; font-size: 13px; font-weight: 600; line-height: 1.25;
+  background: rgba(10, 12, 18, .38); border: 1px solid rgba(255, 255, 255, .18);
+  color: #f2f3f5; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); font-size: 13px; font-weight: 600; line-height: 1.25;
 }
 .hero-chip-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(245, 184, 46, .18), 0 0 10px rgba(245, 184, 46, .55); }
 
@@ -112,14 +117,16 @@
     padding: 56px 0; align-items: center; text-align: left;
   }
   .hero-home .hero-bg { background: #0c0c0d; }
-  .hero-home .wp-block-image.hero-photo { left: 34%; right: 0; top: 0; bottom: 0; width: auto; height: auto; margin: 0; }
-  .hero-home .wp-block-image.hero-photo img { object-position: 68% 42%; }
+  .hero-home .wp-block-image.hero-photo { left: 22%; right: 0; top: 0; bottom: 0; width: auto; height: auto; margin: 0; }
+  .hero-home .wp-block-image.hero-photo img { object-position: 50% 42%; }
   .hero-home .hero-bg::after {
     height: auto; inset: 0;
+    /* voile allégé : fondu court à gauche, halo sombre doux seulement derrière le texte (le père reste visible) */
     background:
-      linear-gradient(90deg, #0c0c0d 0%, #0c0c0d 33%, rgba(12, 12, 13, .82) 40%, rgba(12, 12, 13, .35) 55%, rgba(12, 12, 13, 0) 70%),
-      linear-gradient(0deg, #111 0%, rgba(17, 17, 17, .55) 14%, rgba(17, 17, 17, 0) 32%),
-      linear-gradient(180deg, rgba(12, 12, 13, .55) 0%, rgba(12, 12, 13, 0) 16%);
+      radial-gradient(ellipse 17% 22% at 46% 30%, rgba(10, 12, 18, .7) 0%, rgba(10, 12, 18, .45) 50%, rgba(10, 12, 18, 0) 100%),  /* tuiles TV derrière le H1 */
+      linear-gradient(90deg, #0c0c0d 0%, #0c0c0d 18%, rgba(12, 12, 13, .35) 24%, rgba(12, 12, 13, .08) 33%, rgba(12, 12, 13, 0) 42%),
+      linear-gradient(0deg, #111 0%, rgba(17, 17, 17, .45) 12%, rgba(17, 17, 17, 0) 28%),
+      linear-gradient(180deg, rgba(12, 12, 13, .45) 0%, rgba(12, 12, 13, 0) 14%);
   }
   .hero-panel { max-width: 600px; }
   .hero-panel > p { margin-left: 0; margin-right: 0; font-size: 15px; }
@@ -133,7 +140,7 @@
   .hero-home .hero-bg::after { height: min(84vw, 620px); }
   .hero-home .wp-block-image.hero-photo img { object-position: 54% 58%; }
   .hero-home .hero-bg::after {
-    background: linear-gradient(180deg, rgba(12, 12, 13, .35) 0%, rgba(12, 12, 13, 0) 22%, rgba(12, 12, 13, 0) 50%, rgba(17, 17, 17, .85) 82%, #111 100%);
+    background: linear-gradient(180deg, rgba(12, 12, 13, .3) 0%, rgba(12, 12, 13, 0) 22%, rgba(12, 12, 13, 0) 58%, rgba(17, 17, 17, .6) 84%, #111 100%);
   }
   .hero-home .hero-content { width: min(720px, calc(100% - 24px)); padding-inline: 0; }
   .hero-panel { padding: 24px 18px 20px; border-radius: 18px; }
