@@ -17,3 +17,7 @@ Invariants :
 - WhatsApp : 212727866871 ; messages pré-remplis « Bonjour Meilleuriptv… ». Seul moyen de contact : aucune adresse e-mail sur le site (ni texte ni mailto:).
 - favicon.ico + favicon.svg présents ; titres sans saut de niveau (fix_heading_order) ; contraste ≥ 4,5:1 (assets/css/a11y.css généré).
 - Fichiers privés exclus via `.vercelignore` (doivent répondre 404 en ligne).
+
+## Glass style (owner rule, 2026-12-15)
+
+Whenever the owner asks for something glassy/transparent, build it like the homepage hero panel live in commit 6d98439: panel background only 16-22% dark, backdrop blur 10px with saturation 155%, thin light border, soft top/left edge highlights, the photo/subject clearly visible through the glass and never hidden behind it, gradient overlay stopping before the subject, text kept readable with a soft text shadow instead of a darker panel, chips/pills translucent dark, contrast at least 4.5:1. Lower the blur to 4-6px only if the owner wants the subject sharper.
