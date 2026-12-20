@@ -432,12 +432,13 @@ def layout(page, meta, main):
     main = enhance_faq(main)
     faq_js = ("<script>%s</script>\n" % open(os.path.join(ROOT, "templates/design-d5.js"), encoding="utf-8").read()) if 'class="faq-item' in main else ""
     bar = has_trial_bar(page)
+    # D6 : ouverture automatique de la fenêtre WhatsApp sur la page d'accueil seulement (demande du propriétaire, 20 déc. 2026)
     body_class = meta["body_class"] + (" has-trial-bar" if bar else "")
     return (
         '<!DOCTYPE html>\n<html lang="%s">\n<head>\n<script>document.documentElement.classList.add("js")</script>\n%s\n</head>\n<body class="%s">\n%s\n%s\n%s\n</div>\n%s%s'
         "<script>%s</script>\n<script src=\"/assets/js/site.js?v=%s\" defer></script>\n<script>%s</script>\n</body>\n</html>\n"
         % (CFG["language"], head_html, attr(body_class), hdr, mark_generic_wa(main), mark_generic_wa(fill(FOOTER)),
-           (trial_bar_html() if bar else "") + wa_popup_html(auto=bar), faq_js, settings_js(), ASSET_VER, NAV_JS)
+           (trial_bar_html() if bar else "") + wa_popup_html(auto=(page["path"] == "/")), faq_js, settings_js(), ASSET_VER, NAV_JS)
     )
 
 
