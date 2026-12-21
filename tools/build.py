@@ -119,6 +119,22 @@ def fill(s, page=None):
     return s
 
 
+
+def dedupe_device_list(s):
+    """Encadré « Guides par appareil » : le contenu WordPress répétait certains liens (Smart TV, MAG…).
+    On garde le premier lien de chaque URL, dans le même ordre (21 déc. 2026)."""
+    def fix(m):
+        seen = set()
+        def li(x):
+            href = re.search(r'href="([^"]+)"', x.group(0))
+            if href and href.group(1) in seen:
+                return ""
+            if href:
+                seen.add(href.group(1))
+            return x.group(0)
+        return re.sub(r"<li>.*?</li>", li, m.group(0), flags=re.S)
+    return re.sub(r'<div class="toc-devices[^"]*">.*?</ul>', fix, s, flags=re.S)
+
 def fix_heading_order(s, label=""):
     """Titres sans saut de niveau (h2 -> h4 devient h2 -> h3…), en traitant de la même façon les titres frères.
     La classe hN-look garde l'apparence d'origine (cf. a11y_css)."""
@@ -489,6 +505,7 @@ def build():
             meta = dict(meta, **CFG["default_og_image"])
         main = fill(open(os.path.join(ROOT, "content/main/%s.html" % page["key"]), encoding="utf-8").read(), page)
         main = fix_heading_order(main, page["path"])
+        main = dedupe_device_list(main)
         write(out_path(page["path"]), layout(page, meta, main))
         imgs = []
         for src, alt in re.findall(r'<img [^>]*?src="(/wp-content/uploads/[^"]+)"[^>]*?alt="([^"]*)"', main):
